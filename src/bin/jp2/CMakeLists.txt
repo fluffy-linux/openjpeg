@@ -62,9 +62,9 @@ foreach(exe opj_decompress opj_compress opj_dump)
       target_link_libraries(${exe} rt)
     endif()
   endif()
-  # Install exe
+  # Install exe.  Not one of OpenJPEGTargets, which CMake refuses to read where
+  # one of their files is missing: the programs needn't be installed.
   install(TARGETS ${exe}
-    EXPORT OpenJPEGTargets
     DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT Applications
   )
   if(OPJ_USE_DSYMUTIL)
